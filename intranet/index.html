@@ -1,29 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>백산산업 인트라넷</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<style>
-:root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0E2A47;color:#fff;font:18px/1.5 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;padding:20px}
-form{width:min(380px,100%);display:flex;flex-direction:column;gap:14px}
-h1{font-size:30px;line-height:1.2;margin:0 0 10px}
-input,button{font:inherit;min-height:54px;border-radius:8px;border:2px solid #fff;padding:0 14px;width:100%}
-input{background:#fff;color:#0E2A47}button{background:#FFE500;border-color:#FFE500;color:#0E2A47;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
-:focus-visible{outline:3px solid #B4CFE6;outline-offset:3px}p{margin:0;min-height:27px}
-</style></head><body>
-<form id="f"><svg aria-hidden="true" width="64" viewBox="6 20 90 60" style="display: block; flex: none; max-width: 100%"><path d="M6 80 L46 20 L62 44 L70 33 L96 80 Z" fill="#FFFFFF"></path><path d="M46 20 L62 44 L60 48 L70 80 L47 80 L54 63 L47 49 Z" fill="#B4CFE6"></path><path d="M70 33 L96 80 L81 80 L77 62 L70 51 Z" fill="#B4CFE6"></path></svg><h1>백산산업 인트라넷</h1><label for="p">비밀번호</label><input id="p" type="password" autocomplete="current-password" required><button id="b">열기</button><p id="m" role="status"></p></form>
-<script>{
-const URL_='https://script.google.com/macros/s/AKfycbyaCJnNFIvE5RyBmr4hq2QiEnkLhum2wbyahat595HB89_w25mphC-JSayhO2X6tZdMOg/exec',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),say=t=>$('m').textContent=t;
-const open=async({token,key})=>{const o=await(await fetch('data.json',{cache:'no-cache'})).json(),k=await crypto.subtle.importKey('raw',un(key),'AES-GCM',false,['decrypt']);
- const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},k,un(o.data)));window.__baek={url:URL_,token};document.open();document.write(h);document.close()};
-$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;say('확인하는 중입니다.');let r;
- try{r=await(await fetch(URL_,{method:'POST',body:JSON.stringify({login:1,password:$('p').value}),signal:AbortSignal.timeout(30000)})).json()}catch{r=null}
- $('b').disabled=false;
- if(!r)return say('연결하지 못했습니다. 인터넷을 확인하고 다시 해 주세요.');
- if(r.setup)return say('구글 코드에 비밀번호를 아직 정하지 않았습니다.');
- if(r.wait)return say('여러 번 틀려서 잠시 막혔습니다. 10분 뒤에 다시 해 주세요.');
- if(!r.ok){$('p').select();return say('비밀번호가 맞지 않습니다.')}
- try{localStorage.setItem('baeksan-in',JSON.stringify({token:r.token,key:r.key}))}catch{}
- try{await open(r)}catch{say('화면을 열지 못했습니다. 새로고침해 주세요.')}};
-let v;try{v=JSON.parse(localStorage.getItem('baeksan-in'))}catch{}
-if(v&&v.key)open(v).catch(()=>{});
-}</script></body></html>
+<meta http-equiv="refresh" content="0;url=https://baeksan-kr.github.io/"></head>
+<body style="font:20px/1.6 sans-serif;padding:24px"><p>인트라넷 주소가 바뀌었습니다. <a href="https://baeksan-kr.github.io/">새 주소로 가기</a></p></body></html>
